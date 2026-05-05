@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>T.C. Kimlik Algoritma Projesi</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 20px; background: #f4f4f4; }
+        .card { background: white; padding: 20px; border-radius: 10px; shadow: 0 4px 8px rgba(0,0,0,0.1); width: 400px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #27ae60; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 20px; padding: 10px; background: #e8f6ef; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>T.C. Algoritma Analizi</h2>
+        <label>İlk 9 Haneyi Girin:</label>
+        <input type="text" id="ilk9" maxlength="9" placeholder="Örn: 123456789">
+        <button onclick="hesapla()">Analiz Et</button>
+        
+        <div id="sonuc" class="result" style="display:none;"></div>
+    </div>
+
+    <script>
+        function hesapla() {
+            let ilk9 = document.getElementById('ilk9').value;
+            if(ilk9.length !== 9) { alert("Lütfen 9 hane girin!"); return; }
+
+            let rakamlar = ilk9.split('').map(Number);
+            
+            // 10. Hane Hesabı
+            let tekler = rakamlar[0] + rakamlar[2] + rakamlar[4] + rakamlar[6] + rakamlar[8];
+            let ciftler = rakamlar[1] + rakamlar[3] + rakamlar[5] + rakamlar[7];
+            let hane10 = ((tekler * 7) - ciftler) % 10;
+            if (hane10 < 0) hane10 += 10;
+
+            // 11. Hane Hesabı
+            let toplam = rakamlar.reduce((a, b) => a + b, 0) + hane10;
+            let hane11 = toplam % 10;
+
+            let tamTC = ilk9 + hane10 + hane11;
+
+            // 29.999 Kuralı (Basit mantık: İlk 9 haneden işlem yapılır)
+            let akrabaOnce = (Number(ilk9) - 29999).toString();
+            let akrabaSonra = (Number(ilk9) + 29999).toString();
+
+            document.getElementById('sonuc').style.display = "block";
+            document.getElementById('sonuc').innerHTML = `
+                <b>Tam T.C.:</b> ${tamTC}<br><br>
+                <b>29.999 Kuralı (Tahmini Akraba):</b><br>
+                Önceki: ${akrabaOnce}xx<br>
+                Sonraki: ${akrabaSonra}xx<br>
+                <small>*Akraba numaralarının son iki hanesi o numaraya özel tekrar hesaplanmalıdır.</small>
+            `;
+        }
+    </script>
+</body>
+</html>
